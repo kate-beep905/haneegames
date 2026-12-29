@@ -564,118 +564,255 @@
       font-size: 0.82rem;
       font-weight: 600;
     }
-  /* ==========================================
-   📱 모바일 화면 반응형 개선 (통합본)
-   ========================================== */
-@media (max-width: 600px) {
-  /* 헤더 & 타이틀 */
-  header {
-    padding: 12px 14px 10px;
-  }
-  .brand h1 {
-    font-size: 1.35rem;
-  }
-  .brand p {
-    font-size: 0.78rem;
-  }
-  .brand-row {
-    gap: 8px;
-  }
 
-  /* 1. 상단 액션 버튼 (표지 보기 / 오늘의 게임 뽑기) */
-  .header-actions {
-    width: 100%;
-    display: flex;
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .btn-toggle-view, .btn-pick {
-    flex: 1;
-    justify-content: center;
-    padding: 8px 10px;
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
+    /* 정렬 드롭다운 */
+    .result-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sort-select {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .sort-select:focus { border-color: var(--teal); }
 
-  /* 2. 탭 버튼 (일반 보드게임 / 방탈출·추리·레거시) */
-  .tabs {
-    display: flex;
-    gap: 4px;
-    margin-top: 10px;
-  }
-  .tab-btn {
-    flex: 1;
-    font-size: 0.82rem;
-    padding: 8px 4px 10px;
-    white-space: nowrap;
-    justify-content: center;
-    gap: 4px;
-    letter-spacing: -0.02em;
-  }
-  .tab-count {
-    font-size: 0.7rem;
-    padding: 1px 5px;
-    flex-shrink: 0;
-  }
+    /* 리뷰 & 별점 섹션 */
+    .review-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .review-avg {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+    .review-form {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .review-form-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .star-picker {
+      display: inline-flex;
+      gap: 2px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .star-picker .star {
+      color: #D1C9BE;
+      transition: color 0.1s;
+    }
+    .star-picker .star.active {
+      color: var(--mustard);
+    }
+    .review-input, .review-textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    .review-input:focus, .review-textarea:focus {
+      border-color: var(--teal);
+    }
+    .review-input.nick {
+      flex: 1;
+      min-width: 110px;
+    }
+    .review-textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+    .btn-review-submit {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-end;
+      transition: opacity 0.15s;
+    }
+    .btn-review-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .review-msg {
+      font-size: 0.8rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+    .review-msg.err { color: var(--burgundy); }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+    }
+    .review-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+      font-size: 0.78rem;
+    }
+    .review-author { font-weight: 800; color: var(--text); }
+    .review-stars { color: var(--mustard); font-weight: 700; margin-left: 6px; }
+    .review-date { color: var(--text-muted); font-size: 0.72rem; }
+    .review-comment { color: var(--text); line-height: 1.4; white-space: pre-wrap; }
+    .review-empty {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 10px 0;
+    }
 
-  /* 3. 검색창 & 초기화 버튼 */
-  .filters-box {
-    padding: 10px 12px;
-    gap: 8px;
-  }
-  .search-row {
-    display: flex;
-    gap: 6px;
-    width: 100%;
-  }
-  .search-input {
-    min-width: 0;
-    flex: 1;
-    padding: 7px 10px;
-    font-size: 0.82rem;
-  }
-  .btn-reset {
-    padding: 0 10px;
-    font-size: 0.82rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-    height: 36px;
-  }
-
-  /* 4. 필터 칩 (인원·시간 줄 한 줄 정렬, 초과 시 가로 스크롤) */
-  .filter-group {
-    gap: 4px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .filter-group::-webkit-scrollbar {
-    display: none;
-  }
-  .filter-label {
-    font-size: 0.74rem;
-    min-width: 34px;
-    flex-shrink: 0;
-  }
-  .chip {
-    padding: 4px 7px;
-    font-size: 0.74rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* 5. 결과 개수 ("총 40개 게임") & 안내 문구 줄바꿈 방지 */
-  .result-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
-  #resultCount {
-    white-space: nowrap;
-  }
-}
-
+    /* ==========================================
+       📱 모바일 화면 반응형 개선 (통합본)
+       ========================================== */
+    @media (max-width: 600px) {
+      header {
+        padding: 12px 14px 10px;
+      }
+      .brand h1 {
+        font-size: 1.35rem;
+      }
+      .brand p {
+        font-size: 0.78rem;
+      }
+      .brand-row {
+        gap: 8px;
+      }
+      .header-actions {
+        width: 100%;
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .btn-pick {
+        width: 100%;
+        justify-content: center;
+        padding: 9px 12px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        margin-top: 10px;
+      }
+      .tab-btn {
+        flex: 1;
+        font-size: 0.82rem;
+        padding: 8px 4px 10px;
+        white-space: nowrap;
+        justify-content: center;
+        gap: 4px;
+        letter-spacing: -0.02em;
+      }
+      .tab-count {
+        font-size: 0.7rem;
+        padding: 1px 5px;
+        flex-shrink: 0;
+      }
+      .filters-box {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .search-row {
+        display: flex;
+        gap: 6px;
+        width: 100%;
+      }
+      .search-input {
+        min-width: 0;
+        flex: 1;
+        padding: 7px 10px;
+        font-size: 0.82rem;
+      }
+      .btn-reset {
+        padding: 0 10px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        height: 36px;
+      }
+      .filter-group {
+        gap: 4px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-group::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-label {
+        font-size: 0.74rem;
+        min-width: 34px;
+        flex-shrink: 0;
+      }
+      .chip {
+        padding: 4px 7px;
+        font-size: 0.74rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .result-meta {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #resultCount {
+        white-space: nowrap;
+      }
+      .sort-select {
+        font-size: 0.78rem;
+        padding: 4px 8px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -688,9 +825,6 @@
         <p>원하는 조건을 눌러 오늘 할 게임을 쉽게 골라보세요</p>
       </div>
       <div class="header-actions">
-        <button id="toggleViewBtn" class="btn-toggle-view" title="플레이 사진이 있는 게임은 플레이 사진으로 전환됩니다">
-          🖼️ 표지 보기
-        </button>
         <button id="randomPickBtn" class="btn-pick">
           🎯 오늘의 게임 뽑기
         </button>
@@ -760,7 +894,14 @@
 
   <div class="result-meta">
     <span id="resultCount">총 0개 게임</span>
-    <span style="font-size:0.78rem;">카드를 누르면 상세 정보와 메커니즘 쉬운 설명을 볼 수 있어요</span>
+    <div class="result-meta-right">
+      <select id="sortSelect" class="sort-select" aria-label="정렬 순서">
+        <option value="default">기본순 (분류별)</option>
+        <option value="name">이름순 (가나다)</option>
+        <option value="diff-asc">난이도 낮은순 (★→★★★★★)</option>
+        <option value="diff-desc">난이도 높은순 (★★★★★→★)</option>
+      </select>
+    </div>
   </div>
 
   <div id="gameGrid" class="grid"></div>
@@ -800,6 +941,33 @@
 
       <div class="section-title">구성물</div>
       <div id="modalComps" class="comp-list"></div>
+
+      <div class="review-section">
+        <div class="review-header">
+          <div class="section-title" style="margin:0;">방문자 별점 · 한줄평</div>
+          <div id="reviewAvg" class="review-avg"></div>
+        </div>
+        <div class="review-form">
+          <div class="review-form-row">
+            <div id="starPicker" class="star-picker" aria-label="별점 선택">
+              <span class="star active" data-val="1">★</span>
+              <span class="star active" data-val="2">★</span>
+              <span class="star active" data-val="3">★</span>
+              <span class="star active" data-val="4">★</span>
+              <span class="star active" data-val="5">★</span>
+            </div>
+            <input type="text" id="reviewAuthor" class="review-input nick" placeholder="닉네임 (선택, 기본 익명)" maxlength="20" />
+          </div>
+          <textarea id="reviewComment" class="review-textarea" placeholder="이 게임 어땠나요? 한줄평을 남겨주세요!" maxlength="200"></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span id="reviewMsg" class="review-msg"></span>
+            <button type="button" id="reviewSubmitBtn" class="btn-review-submit">등록하기</button>
+          </div>
+        </div>
+        <div id="reviewList" class="review-list">
+          <div class="review-empty">리뷰를 불러오는 중...</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -2392,8 +2560,12 @@ function getNoteBadgeClass(note) {
 
 // State
 let currentTab = 'regular';
-let showPlayOnGrid = false;
-let filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '' };
+const REVIEW_API_URL = 'https://script.google.com/macros/s/AKfycby0kaJsFgf3IU9HDZexABOaEMMXoKsEWkno8Gxdx3dpx1zQlrH_69H867E6gad4UlEk2A/exec';
+let allReviews = [];
+let reviewsLoaded = false;
+let currentModalGame = null;
+let selectedRating = 5;
+let filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '', sort: 'default' };
 
 // Fallback image loader (.jpg -> .webp -> fallback)
 function loadImgWithFallback(imgEl, baseName, onFail) {
@@ -2499,6 +2671,13 @@ function renderCounts() {
 
 function renderGrid() {
   const list = filterGames();
+  if (filters.sort === 'name') {
+    list.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+  } else if (filters.sort === 'diff-asc') {
+    list.sort((a, b) => a.diff - b.diff || a.title.localeCompare(b.title, 'ko'));
+  } else if (filters.sort === 'diff-desc') {
+    list.sort((a, b) => b.diff - a.diff || a.title.localeCompare(b.title, 'ko'));
+  }
   document.getElementById('resultCount').textContent = `총 ${list.length}개 게임`;
   const grid = document.getElementById('gameGrid');
   grid.innerHTML = '';
@@ -2517,8 +2696,6 @@ function renderGrid() {
     thumb.className = 'card-thumb';
 
     const catMeta = getCatMeta(g.category);
-    const playList = getPlayBaseList(g);
-    const targetImgName = (showPlayOnGrid && playList.length > 0) ? playList[0] : g.cover;
 
     function mountFallback() {
       thumb.innerHTML = `<div class="fallback-cover ${catMeta.cls}"><div class="fallback-icon">${catMeta.icon}</div><div class="fallback-title">${g.title}</div></div>`;
@@ -2538,31 +2715,10 @@ function renderGrid() {
       thumb.appendChild(d);
     }
 
-    if (showPlayOnGrid && g.cover) {
-      const base = g.cover.trim().replace(/\.(jpg|jpeg|png|webp)$/i, '');
-      const playImg = document.createElement('img');
-      playImg.alt = g.title;
-      loadImgWithFallback(playImg, base + '_play', () => {
-        const playImg1 = document.createElement('img');
-        playImg1.alt = g.title;
-        loadImgWithFallback(playImg1, base + '_play1', () => {
-          const coverImg = document.createElement('img');
-          coverImg.alt = g.title;
-          loadImgWithFallback(coverImg, g.cover, mountFallback);
-          thumb.innerHTML = '';
-          thumb.appendChild(coverImg);
-          appendBadges();
-        });
-        thumb.innerHTML = '';
-        thumb.appendChild(playImg1);
-        appendBadges();
-      });
-      thumb.appendChild(playImg);
-      appendBadges();
-    } else if (targetImgName) {
+    if (g.cover) {
       const img = document.createElement('img');
       img.alt = g.title;
-      loadImgWithFallback(img, targetImgName, mountFallback);
+      loadImgWithFallback(img, g.cover, mountFallback);
       thumb.appendChild(img);
       appendBadges();
     } else {
@@ -2724,6 +2880,11 @@ function openModal(game) {
   const compsWrap = document.getElementById('modalComps');
   compsWrap.innerHTML = game.components.map(c => `<span class="comp-chip">${getCompIcon(c)} ${c}</span>`).join('');
 
+  currentModalGame = game;
+  resetReviewForm();
+  renderReviewsForGame(game.title);
+  if (!reviewsLoaded) fetchReviews();
+
   document.getElementById('modalBackdrop').classList.add('open');
 }
 
@@ -2760,21 +2921,22 @@ document.getElementById('searchInput').oninput = (e) => {
   renderGrid();
 };
 
+document.getElementById('sortSelect').onchange = (e) => {
+  filters.sort = e.target.value;
+  renderGrid();
+};
+
 document.getElementById('resetBtn').onclick = () => {
-  filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '' };
+  filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '', sort: 'default' };
   document.getElementById('searchInput').value = '';
+  document.getElementById('sortSelect').value = 'default';
   document.querySelectorAll('.filter-group').forEach(group => {
     group.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('active', i === 0));
   });
   renderGrid();
 };
 
-document.getElementById('toggleViewBtn').onclick = (e) => {
-  showPlayOnGrid = !showPlayOnGrid;
-  e.target.classList.toggle('active', showPlayOnGrid);
-  e.target.textContent = showPlayOnGrid ? '📸 플레이 사진 보기' : '🖼️ 표지 보기';
-  renderGrid();
-};
+
 
 document.getElementById('randomPickBtn').onclick = () => {
   const list = filterGames();
@@ -2785,6 +2947,135 @@ document.getElementById('randomPickBtn').onclick = () => {
   const picked = list[Math.floor(Math.random() * list.length)];
   openModal(picked);
 };
+
+
+// Review & Rating logic (Google Apps Script)
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[s]));
+}
+
+function setStarRating(val) {
+  selectedRating = val;
+  document.querySelectorAll('#starPicker .star').forEach(star => {
+    star.classList.toggle('active', Number(star.dataset.val) <= val);
+  });
+}
+
+document.querySelectorAll('#starPicker .star').forEach(star => {
+  star.onclick = () => setStarRating(Number(star.dataset.val));
+});
+
+function resetReviewForm() {
+  setStarRating(5);
+  document.getElementById('reviewAuthor').value = '';
+  document.getElementById('reviewComment').value = '';
+  const msg = document.getElementById('reviewMsg');
+  msg.textContent = '';
+  msg.className = 'review-msg';
+}
+
+function renderReviewsForGame(title) {
+  const listEl = document.getElementById('reviewList');
+  const avgEl = document.getElementById('reviewAvg');
+  const gameReviews = allReviews.filter(r => r.title === title).slice().reverse();
+
+  if (gameReviews.length === 0) {
+    avgEl.textContent = '';
+    listEl.innerHTML = `<div class="review-empty">${reviewsLoaded ? '아직 등록된 한줄평이 없어요. 첫 리뷰를 남겨보세요!' : '리뷰를 불러오는 중...'}</div>`;
+    return;
+  }
+
+  const avg = gameReviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / gameReviews.length;
+  avgEl.textContent = `평균 ★ ${avg.toFixed(1)} (${gameReviews.length}개)`;
+
+  listEl.innerHTML = gameReviews.map(r => {
+    const ratingNum = Math.max(1, Math.min(5, Number(r.rating) || 5));
+    return `
+      <div class="review-item">
+        <div class="review-item-top">
+          <div>
+            <span class="review-author">${escapeHtml(r.author || '익명')}</span>
+            <span class="review-stars">${'★'.repeat(ratingNum)}${'☆'.repeat(5 - ratingNum)}</span>
+          </div>
+          <span class="review-date">${escapeHtml(r.date || '')}</span>
+        </div>
+        <div class="review-comment">${escapeHtml(r.comment)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function fetchReviews() {
+  try {
+    const res = await fetch(REVIEW_API_URL);
+    const json = await res.json();
+    if (json && json.status === 'ok' && Array.isArray(json.data)) {
+      allReviews = json.data;
+    }
+  } catch (err) {
+    console.warn('리뷰 불러오기 실패:', err);
+  } finally {
+    reviewsLoaded = true;
+    if (currentModalGame) renderReviewsForGame(currentModalGame.title);
+  }
+}
+
+document.getElementById('reviewSubmitBtn').onclick = async () => {
+  if (!currentModalGame) return;
+  const author = document.getElementById('reviewAuthor').value.trim() || '익명';
+  const comment = document.getElementById('reviewComment').value.trim();
+  const msgEl = document.getElementById('reviewMsg');
+  const submitBtn = document.getElementById('reviewSubmitBtn');
+
+  if (!comment) {
+    msgEl.className = 'review-msg err';
+    msgEl.textContent = '한줄평을 입력해 주세요!';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  msgEl.className = 'review-msg';
+  msgEl.textContent = '등록 중...';
+
+  const payload = {
+    title: currentModalGame.title,
+    author,
+    rating: selectedRating,
+    comment
+  };
+
+  try {
+    await fetch(REVIEW_API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    const today = new Date();
+    const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    allReviews.push({
+      date: dateStr,
+      title: payload.title,
+      author: payload.author,
+      rating: payload.rating,
+      comment: payload.comment
+    });
+    reviewsLoaded = true;
+    renderReviewsForGame(currentModalGame.title);
+    document.getElementById('reviewComment').value = '';
+    msgEl.textContent = '등록되었습니다!';
+  } catch (err) {
+    msgEl.className = 'review-msg err';
+    msgEl.textContent = '등록에 실패했어요. 잠시 후 다시 시도해 주세요.';
+  } finally {
+    submitBtn.disabled = false;
+  }
+};
+
+fetchReviews();
 
 renderCounts();
 renderGrid();
