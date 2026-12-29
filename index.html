@@ -564,6 +564,118 @@
       font-size: 0.82rem;
       font-weight: 600;
     }
+  /* ==========================================
+   📱 모바일 화면 반응형 개선 (통합본)
+   ========================================== */
+@media (max-width: 600px) {
+  /* 헤더 & 타이틀 */
+  header {
+    padding: 12px 14px 10px;
+  }
+  .brand h1 {
+    font-size: 1.35rem;
+  }
+  .brand p {
+    font-size: 0.78rem;
+  }
+  .brand-row {
+    gap: 8px;
+  }
+
+  /* 1. 상단 액션 버튼 (표지 보기 / 오늘의 게임 뽑기) */
+  .header-actions {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .btn-toggle-view, .btn-pick {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* 2. 탭 버튼 (일반 보드게임 / 방탈출·추리·레거시) */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .tab-btn {
+    flex: 1;
+    font-size: 0.82rem;
+    padding: 8px 4px 10px;
+    white-space: nowrap;
+    justify-content: center;
+    gap: 4px;
+    letter-spacing: -0.02em;
+  }
+  .tab-count {
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    flex-shrink: 0;
+  }
+
+  /* 3. 검색창 & 초기화 버튼 */
+  .filters-box {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .search-row {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+  .search-input {
+    min-width: 0;
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+  .btn-reset {
+    padding: 0 10px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: 36px;
+  }
+
+  /* 4. 필터 칩 (인원·시간 줄 한 줄 정렬, 초과 시 가로 스크롤) */
+  .filter-group {
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-label {
+    font-size: 0.74rem;
+    min-width: 34px;
+    flex-shrink: 0;
+  }
+  .chip {
+    padding: 4px 7px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* 5. 결과 개수 ("총 40개 게임") & 안내 문구 줄바꿈 방지 */
+  .result-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  #resultCount {
+    white-space: nowrap;
+  }
+}
+
   </style>
 </head>
 <body>
