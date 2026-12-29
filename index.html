@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하니게임방 — 보드게임 가이드</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #EFEBE4;
+      --card: #FFFFFF;
+      --border: #E0D9CE;
+      --text: #2B2523;
+      --text-muted: #6C635D;
+      --burgundy: #7A2828;
+      --burgundy-dark: #5E1E1E;
+      --mustard: #D69E2E;
+      --mustard-soft: #FBF3DF;
+      --teal: #2C6B6F;
+      --teal-soft: #E8F2F2;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 20px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-pick {
+      background: var(--burgundy);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .btn-pick:hover { background: var(--burgundy-dark); }
+
+    .btn-toggle-view {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-toggle-view.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      color: var(--burgundy);
+      border-bottom-color: var(--burgundy);
+    }
+    .tab-count {
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    .tab-btn.active .tab-count {
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 60px;
+    }
+
+    /* One-shot Notice Banner */
+    .oneshot-banner {
+      display: none;
+      background: var(--mustard-soft);
+      border: 1px solid #E9D39A;
+      color: #6B4D10;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .oneshot-banner.show { display: block; }
+
+    /* Filters */
+    .filters-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--teal); }
+    .btn-reset {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 44px;
+    }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .chip:hover { border-color: var(--teal); }
+    .chip.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+
+    /* Card */
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--burgundy);
+    }
+    .card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fallback-cover {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .fallback-cover.cat-card { background: #EAE4DA; border-bottom: 3px solid var(--burgundy); }
+    .fallback-cover.cat-board { background: #E4ECEB; border-bottom: 3px solid var(--teal); }
+    .fallback-cover.cat-party { background: #F4EEDB; border-bottom: 3px solid var(--mustard); }
+    .fallback-cover.cat-dex { background: #ECE6E1; border-bottom: 3px solid #8C5E3C; }
+    .fallback-cover.cat-escape { background: #E6DFDF; border-bottom: 3px solid #5E1E1E; }
+    .fallback-icon { font-size: 2rem; margin-bottom: 6px; }
+    .fallback-title { font-size: 0.92rem; font-weight: 800; line-height: 1.25; }
+
+    .badge-note {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .badge-note.unopened { background: #3D3532; }
+    .badge-note.bridge { background: var(--teal); }
+    .badge-note.easy { background: var(--mustard); color: #2B2523; }
+
+    .badge-diff {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(43, 37, 35, 0.85);
+      color: var(--mustard);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .card-theme {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .card-meta {
+      display: flex;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: auto;
+      padding-top: 4px;
+      flex-wrap: wrap;
+    }
+    .card-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tag-mini {
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 37, 35, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+      background: rgba(43, 37, 35, 0.75);
+      color: #fff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #EFEBE4;
+    }
+    .slide-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(43, 37, 35, 0.65);
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .slide-prev { left: 10px; }
+    .slide-next { right: 10px; }
+    .slide-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+    .slide-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+    }
+    .slide-dot.active { background: #fff; }
+
+    .img-switch-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px 0;
+    }
+    .img-tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .img-tab-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .modal-content {
+      padding: 14px 18px 22px;
+    }
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+    .modal-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .info-box .label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .info-box .val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .mech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mech-btn {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #C5DDDD;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mech-btn.active {
+      background: var(--teal);
+      color: #fff;
+    }
+    .mech-explain {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-left: 3px solid var(--teal);
+      border-radius: 4px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .mech-explain.show { display: block; }
+
+    .comp-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .comp-chip {
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <h1>🎲 하니게임방</h1>
+        <p>원하는 조건을 눌러 오늘 할 게임을 쉽게 골라보세요</p>
+      </div>
+      <div class="header-actions">
+        <button id="toggleViewBtn" class="btn-toggle-view" title="플레이 사진이 있는 게임은 플레이 사진으로 전환됩니다">
+          🖼️ 표지 보기
+        </button>
+        <button id="randomPickBtn" class="btn-pick">
+          🎯 오늘의 게임 뽑기
+        </button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="regular">
+        일반 보드게임 <span class="tab-count" id="countRegular">0</span>
+      </button>
+      <button class="tab-btn" data-tab="oneshot">
+        방탈출 · 추리 · 레거시 <span class="tab-count" id="countOneshot">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="oneshotBanner" class="oneshot-banner">
+    ⚠️ 이 코너는 <strong>1회성 · 스포일러 주의</strong> 게임들입니다. (방탈출, 추리 스토리, 레거시 캠페인) 플레이 전 호스트에게 가능 여부를 먼저 확인해 주세요!
+  </div>
+
+  <section class="filters-box">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="게임 이름, 테마, 메커니즘 검색 (예: 보석, 블러핑, 파티)..." />
+      <button id="resetBtn" class="btn-reset">초기화</button>
+    </div>
+
+    <div class="filter-group" data-filter="players">
+      <span class="filter-label">인원</span>
+      <button class="chip active" data-val="all">전체</button>
+      <button class="chip" data-val="2">2인</button>
+      <button class="chip" data-val="3-4">3~4인</button>
+      <button class="chip" data-val="5-6">5~6인</button>
+      <button class="chip" data-val="7+">7인+</button>
+    </div>
+
+    <div class="filter-group" data-filter="time">
+      <span class="filter-label">시간</span>
+      <button class="chip active" data-val="all">전체</button>
+      <button class="chip" data-val="short">20분 이하</button>
+      <button class="chip" data-val="mid">30~45분</button>
+      <button class="chip" data-val="long">60분+</button>
+    </div>
+
+    <div class="filter-group" data-filter="diff">
+      <span class="filter-label">난이도</span>
+      <button class="chip active" data-val="all">전체</button>
+      <button class="chip" data-val="1">★ 입문</button>
+      <button class="chip" data-val="2">★★ 초중급</button>
+      <button class="chip" data-val="3">★★★ 중급</button>
+      <button class="chip" data-val="4+">★★★★+ 상급</button>
+    </div>
+
+    <div class="filter-group" data-filter="personality">
+      <span class="filter-label">성격</span>
+      <button class="chip active" data-val="all">전체</button>
+      <button class="chip" data-val="파티">파티</button>
+      <button class="chip" data-val="전략">전략</button>
+      <button class="chip" data-val="협력">협력</button>
+      <button class="chip" data-val="가족">가족</button>
+      <button class="chip" data-val="경쟁">경쟁</button>
+      <button class="chip" data-val="팀전">팀전</button>
+      <button class="chip" data-val="듀얼">듀얼</button>
+    </div>
+  </section>
+
+  <div class="result-meta">
+    <span id="resultCount">총 0개 게임</span>
+    <span style="font-size:0.78rem;">카드를 누르면 상세 정보와 메커니즘 쉬운 설명을 볼 수 있어요</span>
+  </div>
+
+  <div id="gameGrid" class="grid"></div>
+</main>
+
+<!-- Detail Modal -->
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button id="modalClose" class="modal-close">×</button>
+    <div id="modalImgWrap" class="modal-img-wrap"></div>
+    <div id="imgSwitchTabs" class="img-switch-tabs"></div>
+    <div class="modal-content">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <span id="modalNote"></span>
+      </div>
+      <div id="modalSub" class="modal-sub"></div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="label">인원</div>
+          <div class="val" id="modalPlayers"></div>
+        </div>
+        <div class="info-box">
+          <div class="label">시간</div>
+          <div class="val" id="modalTime"></div>
+        </div>
+        <div class="info-box">
+          <div class="label">난이도</div>
+          <div class="val" id="modalDiff"></div>
+        </div>
+      </div>
+
+      <div class="section-title">메커니즘 (눌러서 쉬운 설명 보기)</div>
+      <div id="modalMechs" class="mech-list"></div>
+      <div id="mechExplain" class="mech-explain"></div>
+
+      <div class="section-title">구성물</div>
+      <div id="modalComps" class="comp-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAMES = [
+  {
+    "id": 1,
+    "category": "0.트럼프카드",
+    "note": "",
+    "title": "텍사스 홀덤",
+    "players": "2-10인",
+    "minP": 2,
+    "maxP": 10,
+    "time": "20-120분",
+    "minT": 20,
+    "maxT": 120,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "카지노, 포커",
+    "personality": [
+      "경쟁"
+    ],
+    "mechanisms": [
+      "베팅",
+      "블러핑",
+      "심리전"
+    ],
+    "components": [
+      "카드",
+      "칩"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 2,
+    "category": "1.카드",
+    "note": "",
+    "title": "겁스(GUBS)",
+    "players": "2-6인",
+    "minP": 2,
+    "maxP": 6,
+    "time": "20분",
+    "minT": 20,
+    "maxT": 20,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "숲속 몬스터",
+    "personality": [
+      "경쟁"
+    ],
+    "mechanisms": [
+      "핸드관리",
+      "카드효과"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 3,
+    "category": "1.카드",
+    "note": "",
+    "title": "테마틱",
+    "players": "2-10인",
+    "minP": 2,
+    "maxP": 10,
+    "time": "15분",
+    "minT": 15,
+    "maxT": 15,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "단어 연상",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "단어연상",
+      "스피드"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "themetic",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 4,
+    "category": "1.카드",
+    "note": "",
+    "title": "레이디 고디바",
+    "players": "2-6인",
+    "minP": 2,
+    "maxP": 6,
+    "time": "15분",
+    "minT": 15,
+    "maxT": 15,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "중세 전설",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "블러핑"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "ladygodiva",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 5,
+    "category": "1.카드",
+    "note": "브릿지",
+    "title": "바퀴벌레 포커",
+    "players": "2-6인",
+    "minP": 2,
+    "maxP": 6,
+    "time": "15-25분",
+    "minT": 15,
+    "maxT": 25,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "곤충, 동물",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "블러핑"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "crockroachpoker",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 6,
+    "category": "1.카드",
+    "note": "미플",
+    "title": "헌팅피버",
+    "players": "3-5인",
+    "minP": 3,
+    "maxP": 5,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "사냥",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "블러핑"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 7,
+    "category": "1.카드",
+    "note": "브릿지",
+    "title": "컬러레또",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "카멜레온",
+    "personality": [
+      "가족"
+    ],
+    "mechanisms": [
+      "세트컬렉션"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "coloretto",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 8,
+    "category": "2.보드",
+    "note": "미플",
+    "title": "브래들리 이펙트",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "10-20분",
+    "minT": 10,
+    "maxT": 20,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "동물, 선거",
+    "personality": [
+      "파티",
+      "팀전"
+    ],
+    "mechanisms": [
+      "마피아류"
+    ],
+    "components": [
+      "카드",
+      "토큰"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 9,
+    "category": "1.카드",
+    "note": "",
+    "title": "로스트 시티",
+    "players": "2인",
+    "minP": 2,
+    "maxP": 2,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "탐험",
+    "personality": [
+      "전략",
+      "듀얼"
+    ],
+    "mechanisms": [
+      "핸드관리",
+      "세트컬렉션"
+    ],
+    "components": [
+      "카드",
+      "보드"
+    ],
+    "cover": "lostcity",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 10,
+    "category": "2.보드",
+    "note": "",
+    "title": "어콰이어(2016)",
+    "players": "2-6인",
+    "minP": 2,
+    "maxP": 6,
+    "time": "90분",
+    "minT": 90,
+    "maxT": 90,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "기업 합병, 주식",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "타일배치",
+      "주식"
+    ],
+    "components": [
+      "플라스틱 타일",
+      "보드"
+    ],
+    "cover": "aqcuire",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 11,
+    "category": "2.보드",
+    "note": "",
+    "title": "티켓 투 라이드 10주년판",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "30-60분",
+    "minT": 30,
+    "maxT": 60,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "기차 여행",
+    "personality": [
+      "가족",
+      "경쟁"
+    ],
+    "mechanisms": [
+      "경로연결",
+      "세트컬렉션"
+    ],
+    "components": [
+      "기차 피규어",
+      "보드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 12,
+    "category": "2.보드",
+    "note": "",
+    "title": "스플렌더",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "보석 상인",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "엔진빌딩",
+      "세트컬렉션",
+      "자원관리"
+    ],
+    "components": [
+      "카드",
+      "보석 칩"
+    ],
+    "cover": "splendor",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 13,
+    "category": "2.보드",
+    "note": "",
+    "title": "캣레이디",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "고양이 집사",
+    "personality": [
+      "가족",
+      "경쟁"
+    ],
+    "mechanisms": [
+      "세트컬렉션"
+    ],
+    "components": [
+      "카드",
+      "먹이 큐브"
+    ],
+    "cover": "catlady",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 14,
+    "category": "2.보드",
+    "note": "",
+    "title": "버니킹덤",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "45분",
+    "minT": 45,
+    "maxT": 45,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "토끼왕국, 판타지",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "드래프트",
+      "엔진빌딩",
+      "지역장악"
+    ],
+    "components": [
+      "카드",
+      "타일",
+      "보드",
+      "토끼 피규어"
+    ],
+    "cover": "bunnykingdom",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 15,
+    "category": "2.보드",
+    "note": "",
+    "title": "모던 아트",
+    "players": "3-5인",
+    "minP": 3,
+    "maxP": 5,
+    "time": "45분",
+    "minT": 45,
+    "maxT": 45,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "미술품 경매",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "경매"
+    ],
+    "components": [
+      "카드",
+      "경매봉",
+      "보드"
+    ],
+    "cover": "moderart",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 16,
+    "category": "2.보드",
+    "note": "",
+    "title": "7원더스",
+    "players": "2-7명",
+    "minP": 2,
+    "maxP": 7,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "고대문명",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "드래프트",
+      "엔진빌딩",
+      "동시플레이"
+    ],
+    "components": [
+      "카드",
+      "개인보드"
+    ],
+    "cover": "7wonders",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 17,
+    "category": "2.보드",
+    "note": "",
+    "title": "팬데믹레거시 시즌0",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "45-60분",
+    "minT": 45,
+    "maxT": 60,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "냉전 스파이",
+    "personality": [
+      "전략",
+      "협력"
+    ],
+    "mechanisms": [
+      "레거시",
+      "협력",
+      "캠페인"
+    ],
+    "components": [
+      "비밀 봉투",
+      "스티커"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 18,
+    "category": "2.보드",
+    "note": "",
+    "title": "푸에르토 리코",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "90-150분",
+    "minT": 90,
+    "maxT": 150,
+    "diff": 4,
+    "diffStr": "★★★★☆",
+    "theme": "식민지 경영, 무역",
+    "personality": [
+      "하드전략",
+      "경쟁"
+    ],
+    "mechanisms": [
+      "액션선택",
+      "자원관리",
+      "엔진빌딩"
+    ],
+    "components": [
+      "개인 보드",
+      "토큰"
+    ],
+    "cover": "puertorico",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 19,
+    "category": "2.보드",
+    "note": "",
+    "title": "커피러쉬 (케이크타임 확장 포함)",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "카페 운영",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "엔진빌딩",
+      "자원관리",
+      "액션선택"
+    ],
+    "components": [
+      "보드",
+      "카드",
+      "재료 피규어"
+    ],
+    "cover": "cofferush",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 20,
+    "category": "2.보드",
+    "note": "",
+    "title": "카탄 보이져",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "75분",
+    "minT": 75,
+    "maxT": 75,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "개척, 탐험",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "자원관리",
+      "교역"
+    ],
+    "components": [
+      "보드",
+      "카드"
+    ],
+    "cover": "catan",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 21,
+    "category": "2.보드",
+    "note": "",
+    "title": "킹도미노",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "20분",
+    "minT": 20,
+    "maxT": 20,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "왕국 건설",
+    "personality": [
+      "가족",
+      "경쟁"
+    ],
+    "mechanisms": [
+      "타일배치"
+    ],
+    "components": [
+      "타일"
+    ],
+    "cover": "kingdomino",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 22,
+    "category": "2.보드",
+    "note": "",
+    "title": "퀸도미노",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "왕국 건설",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "타일배치"
+    ],
+    "components": [
+      "타일",
+      "성"
+    ],
+    "cover": "queendomino",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 23,
+    "category": "2.보드",
+    "note": "",
+    "title": "킹도미노 확장 : 거인의 시대",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "20분",
+    "minT": 20,
+    "maxT": 20,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "왕국 건설",
+    "personality": [
+      "경쟁"
+    ],
+    "mechanisms": [
+      "타일배치"
+    ],
+    "components": [
+      "타일",
+      "거인 미플"
+    ],
+    "cover": "kingdominoaog",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 24,
+    "category": "2.보드",
+    "note": "",
+    "title": "타케노코",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "45분",
+    "minT": 45,
+    "maxT": 45,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "판다, 일본 정원",
+    "personality": [
+      "경쟁"
+    ],
+    "mechanisms": [
+      "타일배치",
+      "액션선택"
+    ],
+    "components": [
+      "보드",
+      "타일",
+      "대나무",
+      "피규어"
+    ],
+    "cover": "takenoko",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 25,
+    "category": "2.보드",
+    "note": "",
+    "title": "코티지가든",
+    "players": "1-4인",
+    "minP": 1,
+    "maxP": 4,
+    "time": "60분",
+    "minT": 60,
+    "maxT": 60,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "정원 가꾸기",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "타일퍼즐",
+      "폴리오미노"
+    ],
+    "components": [
+      "퍼즐 타일"
+    ],
+    "cover": "cottagegarden",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 26,
+    "category": "2.보드",
+    "note": "",
+    "title": "패치워크",
+    "players": "2인",
+    "minP": 2,
+    "maxP": 2,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "퀼트, 추상",
+    "personality": [
+      "전략",
+      "듀얼"
+    ],
+    "mechanisms": [
+      "타일퍼즐",
+      "폴리오미노"
+    ],
+    "components": [
+      "단추 토큰",
+      "타일"
+    ],
+    "cover": "patchwork",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 27,
+    "category": "3.다인원",
+    "note": "",
+    "title": "사보타지 딜럭스",
+    "players": "2-12인",
+    "minP": 2,
+    "maxP": 12,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "광산",
+    "personality": [
+      "파티",
+      "팀전"
+    ],
+    "mechanisms": [
+      "경로연결",
+      "마피아류",
+      "블러핑"
+    ],
+    "components": [
+      "카드",
+      "금괴"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 28,
+    "category": "3.다인원",
+    "note": "",
+    "title": "텔레스트레이션(파티)",
+    "players": "6-12인",
+    "minP": 6,
+    "maxP": 12,
+    "time": "20분",
+    "minT": 20,
+    "maxT": 20,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "그림 소통",
+    "personality": [
+      "파티",
+      "팀전"
+    ],
+    "mechanisms": [
+      "그림 그리기",
+      "추측"
+    ],
+    "components": [
+      "스케치북",
+      "펜"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 29,
+    "category": "3.다인원",
+    "note": "브릿지",
+    "title": "폭탄돌리기",
+    "players": "2~10인+",
+    "minP": 2,
+    "maxP": 15,
+    "time": "15분",
+    "minT": 15,
+    "maxT": 15,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "폭탄돌리기, 단어 연상",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "단어연상",
+      "스피드"
+    ],
+    "components": [
+      "폭탄"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 30,
+    "category": "3.다인원",
+    "note": "",
+    "title": "레지스탕스",
+    "players": "5-10인",
+    "minP": 5,
+    "maxP": 10,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "정치, 저항, 디스토피아",
+    "personality": [
+      "파티",
+      "팀전"
+    ],
+    "mechanisms": [
+      "마피아류",
+      "블러핑",
+      "사회적 추론"
+    ],
+    "components": [
+      "카드",
+      "토큰"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 31,
+    "category": "3.다인원",
+    "note": "",
+    "title": "스트림스",
+    "players": "1-200인",
+    "minP": 1,
+    "maxP": 200,
+    "time": "10분",
+    "minT": 10,
+    "maxT": 10,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "숫자, 빙고",
+    "personality": [
+      "가족"
+    ],
+    "mechanisms": [
+      "숫자배치",
+      "동시플레이"
+    ],
+    "components": [
+      "펜/종이"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 32,
+    "category": "3.다인원",
+    "note": "",
+    "title": "시타델",
+    "players": "2-8인",
+    "minP": 2,
+    "maxP": 8,
+    "time": "20-60분",
+    "minT": 20,
+    "maxT": 60,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "중세도시",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "액션선택",
+      "블러핑"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 33,
+    "category": "3.다인원",
+    "note": "",
+    "title": "해저탐험",
+    "players": "2-6인",
+    "minP": 2,
+    "maxP": 6,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "심해탐험, 보물 찾기",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "운 시험",
+      "이동"
+    ],
+    "components": [
+      "보드",
+      "토큰",
+      "미플"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 34,
+    "category": "3.다인원",
+    "note": "",
+    "title": "라스베가스(확장 포함)",
+    "players": "1-8인",
+    "minP": 1,
+    "maxP": 8,
+    "time": "20-75분",
+    "minT": 20,
+    "maxT": 75,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "카지노",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "주사위",
+      "베팅"
+    ],
+    "components": [
+      "주사위",
+      "보드",
+      "지폐"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 35,
+    "category": "3.다인원",
+    "note": "",
+    "title": "해독제",
+    "players": "2-7인",
+    "minP": 2,
+    "maxP": 7,
+    "time": "20-30분",
+    "minT": 20,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "화학 실험실",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "추리",
+      "소거법"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 36,
+    "category": "3.다인원",
+    "note": "미플",
+    "title": "아임더보스",
+    "players": "3-6명",
+    "minP": 3,
+    "maxP": 6,
+    "time": "45-60분",
+    "minT": 45,
+    "maxT": 60,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "사업 협상",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "협상"
+    ],
+    "components": [
+      "보드",
+      "카드",
+      "지폐",
+      "주사위"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 37,
+    "category": "3.다인원/카드",
+    "note": "",
+    "title": "스컬킹",
+    "players": "2-6인",
+    "minP": 2,
+    "maxP": 6,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "해적",
+    "personality": [
+      "경쟁"
+    ],
+    "mechanisms": [
+      "트릭테이킹",
+      "베팅",
+      "동시플레이"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 38,
+    "category": "3.다인원/카드",
+    "note": "",
+    "title": "프로파일러",
+    "players": "3-8인",
+    "minP": 3,
+    "maxP": 8,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "추리, 인상착의",
+    "personality": [
+      "파티",
+      "팀전"
+    ],
+    "mechanisms": [
+      "추리"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 39,
+    "category": "3.다인원/카드",
+    "note": "브릿지",
+    "title": "위대한 달무티",
+    "players": "4-8인",
+    "minP": 4,
+    "maxP": 8,
+    "time": "15분",
+    "minT": 15,
+    "maxT": 15,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "중세, 계급 사회",
+    "personality": [
+      "파티"
+    ],
+    "mechanisms": [
+      "카드털기"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 40,
+    "category": "3.다인원/카드",
+    "note": "브릿지",
+    "title": "젝스님트",
+    "players": "2-10인",
+    "minP": 2,
+    "maxP": 10,
+    "time": "20분",
+    "minT": 20,
+    "maxT": 20,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "소, 숫자 나열",
+    "personality": [
+      "가족"
+    ],
+    "mechanisms": [
+      "핸드관리",
+      "동시 액션선택"
+    ],
+    "components": [
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 41,
+    "category": "3.다인원/카드",
+    "note": "",
+    "title": "하나비(2세트)",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "20분",
+    "minT": 20,
+    "maxT": 20,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "불꽃놀이",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "협력",
+      "기억력",
+      "핸드관리"
+    ],
+    "components": [
+      "카드",
+      "토큰"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 42,
+    "category": "4.손재주",
+    "note": "",
+    "title": "알라카르테",
+    "players": "2-4인",
+    "minP": 2,
+    "maxP": 4,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "요리 대결",
+    "personality": [
+      "가족",
+      "경쟁"
+    ],
+    "mechanisms": [
+      "덱스",
+      "액션선택"
+    ],
+    "components": [
+      "프라이팬",
+      "양념통",
+      "타일"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 43,
+    "category": "4.손재주",
+    "note": "브릿지",
+    "title": "쓰레기통",
+    "players": "2-5인",
+    "minP": 2,
+    "maxP": 5,
+    "time": "30분",
+    "minT": 30,
+    "maxT": 30,
+    "diff": 1,
+    "diffStr": "★☆☆☆☆",
+    "theme": "일상, 쓰레기",
+    "personality": [
+      "캐주얼"
+    ],
+    "mechanisms": [
+      "덱스",
+      "젠가류"
+    ],
+    "components": [
+      "피지컬",
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": false
+  },
+  {
+    "id": 44,
+    "category": "5.추리/방탈출",
+    "note": "",
+    "title": "디텍티브 : 모던크라임추리게임",
+    "players": "1-5인",
+    "minP": 1,
+    "maxP": 5,
+    "time": "2~3시간",
+    "minT": 120,
+    "maxT": 180,
+    "diff": 4,
+    "diffStr": "★★★★☆",
+    "theme": "범죄수사",
+    "personality": [
+      "전략",
+      "협력"
+    ],
+    "mechanisms": [
+      "스토리추리",
+      "데이터베이스"
+    ],
+    "components": [
+      "카드",
+      "책자",
+      "수사 사이트"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 45,
+    "category": "5.추리/방탈출",
+    "note": "",
+    "title": "이스케이프룸1",
+    "players": "1-5인",
+    "minP": 1,
+    "maxP": 5,
+    "time": "60분",
+    "minT": 60,
+    "maxT": 60,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "방탈출",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "실시간",
+      "협력퍼즐",
+      "암호해독"
+    ],
+    "components": [
+      "암호 해독기",
+      "열쇠",
+      "봉투"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 46,
+    "category": "5.추리/방탈출",
+    "note": "",
+    "title": "이스케이프룸2",
+    "players": "1-5인",
+    "minP": 1,
+    "maxP": 5,
+    "time": "60분",
+    "minT": 60,
+    "maxT": 60,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "방탈출",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "실시간",
+      "협력퍼즐",
+      "암호해독"
+    ],
+    "components": [
+      "암호 해독기",
+      "열쇠",
+      "봉투"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 47,
+    "category": "5.추리/방탈출",
+    "note": "미개봉",
+    "title": "EXIT:연구실의 비밀",
+    "players": "1-4인",
+    "minP": 1,
+    "maxP": 4,
+    "time": "45-90분",
+    "minT": 45,
+    "maxT": 90,
+    "diff": 2,
+    "diffStr": "★★☆☆☆",
+    "theme": "방탈출, 연구실",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "실시간",
+      "협력퍼즐",
+      "암호해독"
+    ],
+    "components": [
+      "카드",
+      "해독 디스크"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 48,
+    "category": "5.추리/방탈출",
+    "note": "",
+    "title": "이스케이프룸 미니",
+    "players": "1-5인",
+    "minP": 1,
+    "maxP": 5,
+    "time": "60분",
+    "minT": 60,
+    "maxT": 60,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "방탈출",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "실시간",
+      "협력퍼즐",
+      "암호해독"
+    ],
+    "components": [
+      "봉투",
+      "종이 퍼즐"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 49,
+    "category": "5.추리/방탈출",
+    "note": "미개봉",
+    "title": "이스케이프룸 미니2",
+    "players": "1-5인",
+    "minP": 1,
+    "maxP": 5,
+    "time": "60분",
+    "minT": 60,
+    "maxT": 60,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "방탈출",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "실시간",
+      "협력퍼즐",
+      "암호해독"
+    ],
+    "components": [
+      "봉투",
+      "종이 퍼즐"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 50,
+    "category": "5.추리/방탈출",
+    "note": "",
+    "title": "EXIT:버려진 오두막",
+    "players": "1-4인",
+    "minP": 1,
+    "maxP": 4,
+    "time": "45-90분",
+    "minT": 45,
+    "maxT": 90,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "방탈출, 오두막",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "실시간",
+      "협력퍼즐",
+      "암호해독"
+    ],
+    "components": [
+      "카드",
+      "해독 디스크"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 51,
+    "category": "6.추리/스토리",
+    "note": "",
+    "title": "셜록홈즈 컨설팅디텍티브",
+    "players": "1-8인",
+    "minP": 1,
+    "maxP": 8,
+    "time": "120분",
+    "minT": 120,
+    "maxT": 120,
+    "diff": 5,
+    "diffStr": "★★★★★",
+    "theme": "탐정",
+    "personality": [
+      "협력"
+    ],
+    "mechanisms": [
+      "텍스트 읽기",
+      "스토리추리"
+    ],
+    "components": [
+      "신문",
+      "지도",
+      "책"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  },
+  {
+    "id": 52,
+    "category": "7.추리/스토리",
+    "note": "",
+    "title": "셜록홈즈 : 6개의 사건파일",
+    "players": "3-4인",
+    "minP": 3,
+    "maxP": 4,
+    "time": "40분",
+    "minT": 40,
+    "maxT": 40,
+    "diff": 3,
+    "diffStr": "★★★☆☆",
+    "theme": "탐정",
+    "personality": [
+      "전략"
+    ],
+    "mechanisms": [
+      "증거 수집",
+      "스토리추리",
+      "소거법"
+    ],
+    "components": [
+      "책자",
+      "카드"
+    ],
+    "cover": "",
+    "play": "",
+    "isOneShot": true
+  }
+];
+const MECH_DESC = {
+  "경로연결": "타일이나 기차 등을 놓아 도시와 도시, 출발점과 도착점을 이어 점수를 얻는 방식입니다.",
+  "경매": "카드나 물건을 차지하기 위해 플레이어들이 가격을 불러 입찰하고 경쟁하는 방식입니다.",
+  "교역": "내가 가진 자원을 다른 사람과 협상해 바꾸며 필요한 것을 모으는 방식입니다.",
+  "그림 그리기": "주어진 단어를 제한 시간 안에 그림으로 표현해 소통하는 방식입니다.",
+  "기억력": "앞서 본 정보나 카드 위치를 잘 기억해 실수를 줄이는 방식입니다.",
+  "단어연상": "제시어를 보고 빠르게 떠오르는 단어를 연결하거나 말하는 방식입니다.",
+  "데이터베이스": "실제 웹사이트나 문서에서 단서를 검색하며 사건을 조사하는 방식입니다.",
+  "덱스": "손재주와 민첩함(균형 잡기, 떨어뜨리지 않기 등)을 사용하는 물리적 액션 방식입니다.",
+  "동시 액션선택": "모든 사람이 동시에 카드를 고른 뒤 한꺼번에 공개해 결과를 처리하는 방식입니다.",
+  "동시플레이": "내 차례를 기다리지 않고 다 같이 동시에 진행해 속도감이 좋은 방식입니다.",
+  "드래프트": "손의 카드 중 하나를 선택해 내려놓고, 나머지는 옆 사람에게 넘기며 진행하는 방식입니다.",
+  "마피아류": "숨겨진 정체(배신자/시민 등)를 가진 팀으로 나뉘어 서로의 정체를 추리하고 속이는 방식입니다.",
+  "베팅": "자신의 승률이나 결과에 칩·점수를 걸어 더 큰 보상을 노리는 방식입니다.",
+  "블러핑": "거짓말이나 포커페이스로 상대를 속여 이득을 얻는 심리전 방식입니다.",
+  "사회적 추론": "대화와 행동, 투표 과정을 통해 누가 같은 편이고 적인지 찾아내는 방식입니다.",
+  "세트컬렉션": "같은 색, 같은 종류 등 특정 조합으로 카드나 타일을 모아 점수를 얻는 방식입니다.",
+  "소거법": "나온 단서들을 바탕으로 불가능한 정답을 하나씩 지워가며 진짜를 찾는 방식입니다.",
+  "숫자배치": "무작위로 나오는 숫자를 빈칸에 전략적으로 배치해 오름차순 등을 만드는 방식입니다.",
+  "스토리추리": "이야기책이나 사건 파일을 읽으며 단서를 연결해 범인과 트릭을 밝혀내는 방식입니다.",
+  "스피드": "다른 사람보다 빠르게 반응하거나 정답을 외쳐야 유리한 방식입니다.",
+  "실시간": "정해진 제한 시간(타이머)이 흐르는 동안 모두가 쉬지 않고 협력·진행하는 방식입니다.",
+  "심리전": "상대가 무엇을 낼지, 무슨 생각을 할지 눈치를 살피며 수를 두는 방식입니다.",
+  "암호해독": "숨겨진 기호나 숫자, 열쇠를 조합해 비밀번호와 퍼즐을 푸는 방식입니다.",
+  "액션선택": "주어진 여러 행동 중 내 차례에 가장 유리한 행동을 골라 실행하는 방식입니다.",
+  "엔진빌딩": "자원이나 카드를 모아 갈수록 더 큰 효율과 점수를 자동으로 만들어내는 방식입니다.",
+  "이동": "말이나 피규어를 보드 위에서 움직이며 탐험하거나 보물을 모으는 방식입니다.",
+  "자원관리": "한정된 돈·재료·보석을 효율적으로 모으고 소비해 목표를 달성하는 방식입니다.",
+  "젠가류": "블록이나 물건을 쓰러뜨리지 않고 조심스럽게 올리거나 빼는 긴장감 넘치는 방식입니다.",
+  "주사위": "주사위를 굴려 나온 눈의 수에 따라 행동하거나 점수를 얻는 운과 전략의 조화입니다.",
+  "주식": "기업이나 세력의 지분을 사고팔며 가치가 오를 때 수익을 얻는 경제 방식입니다.",
+  "증거 수집": "사건과 관련된 여러 단서 카드와 증언을 모아 논리적으로 정리하는 방식입니다.",
+  "지역장악": "지도나 구역에 내 말·타일을 더 많이 배치해 해당 영토의 점수를 차지하는 방식입니다.",
+  "추리": "주어진 힌트를 논리적으로 조합해 정답이나 상대를 맞히는 방식입니다.",
+  "추측": "완벽한 정보 없이 감과 단서로 답을 예상해 맞히는 방식입니다.",
+  "카드털기": "손에 든 카드를 가장 먼저 모두 내려놓으면 승리하는 방식입니다.",
+  "카드효과": "각 카드에 적힌 특수 능력을 적절히 사용해 상황을 뒤집거나 이득을 보는 방식입니다.",
+  "캠페인": "여러 판에 걸쳐 이야기가 이어지며 앞선 판의 결과가 다음 판에 영향을 주는 방식입니다.",
+  "타일배치": "모양이나 그림이 그려진 타일을 보드에 이어 붙여 영토나 점수를 만드는 방식입니다.",
+  "타일퍼즐": "다양한 모양의 조각을 빈틈없이 맞춰 채우는 공간지각 퍼즐 방식입니다.",
+  "텍스트 읽기": "신문, 일기, 수사 보고서 등 글을 꼼꼼히 읽으며 단서를 찾는 방식입니다.",
+  "트릭테이킹": "매 라운드 각자 낸 카드 중 가장 강한 카드를 낸 사람이 그 판을 가져가는 방식입니다.",
+  "폴리오미노": "테트리스 같은 여러 조각 모양의 타일을 내 판에 알맞게 채워 넣는 방식입니다.",
+  "푸쉬유어럭": "안전하게 멈출지, 더 큰 보상을 위해 한 번 더 위험을 감수할지 결정하는 방식입니다.",
+  "운 시험": "안전하게 멈출지, 더 큰 보상을 위해 한 번 더 위험을 감수할지 결정하는 방식입니다.",
+  "핸드관리": "손에 든 카드를 언제, 어떤 순서로 쓸지 고민하며 운영하는 방식입니다.",
+  "협력": "서로 경쟁하지 않고 모두가 한 팀이 되어 게임의 목표를 달성하는 방식입니다.",
+  "협력퍼즐": "머리를 맞대고 대화를 나누며 하나의 퍼즐이나 문제를 함께 푸는 방식입니다.",
+  "협상": "다른 사람에게 유리한 조건을 제안하거나 거래해 서로의 이익을 조율하는 방식입니다.",
+  "레거시": "게임의 구성품에 스티커를 붙이거나 뜯으며 영구적으로 변화하는 1회성 연속 방식입니다."
+};
+
+const COMP_ICONS = [
+  ['주사위', '🎲'],
+  ['카드', '🃏'],
+  ['칩', '🪙'],
+  ['금괴', '🟨'],
+  ['지폐', '💵'],
+  ['토큰', '🔴'],
+  ['단추', '🔘'],
+  ['미플', '♟️'],
+  ['피규어', '🧸'],
+  ['타일', '🔲'],
+  ['보드', '🗺️'],
+  ['봉투', '✉️'],
+  ['스티커', '🏷️'],
+  ['디스크', '💿'],
+  ['해독기', '🔐'],
+  ['열쇠', '🔑'],
+  ['책', '📖'],
+  ['신문', '📰'],
+  ['지도', '🧭'],
+  ['사이트', '💻'],
+  ['펜', '✏️'],
+  ['스케치북', '📓'],
+  ['폭탄', '💣'],
+  ['큐브', '🧊'],
+  ['성', '🏰'],
+  ['대나무', '🎋'],
+  ['프라이팬', '🍳'],
+  ['양념통', '🧂'],
+  ['경매봉', '🔨'],
+  ['피지컬', '🙌']
+];
+
+function getCompIcon(name) {
+  for (const [k, icon] of COMP_ICONS) {
+    if (name.includes(k)) return icon;
+  }
+  return '📦';
+}
+
+function getCatMeta(cat) {
+  if (cat.startsWith('5.') || cat.startsWith('6.') || cat.startsWith('7.')) return { cls: 'cat-escape', icon: '🔍' };
+  if (cat.startsWith('4.')) return { cls: 'cat-dex', icon: '🤲' };
+  if (cat.startsWith('3.')) return { cls: 'cat-party', icon: '🎉' };
+  if (cat.startsWith('2.')) return { cls: 'cat-board', icon: '♟️' };
+  return { cls: 'cat-card', icon: '🃏' };
+}
+
+function getDiffLabel(n) {
+  if (n <= 1) return '입문 (1분 룰)';
+  if (n === 2) return '초중급 (5분 룰)';
+  if (n === 3) return '중급';
+  return '상급 (전략/몰입)';
+}
+
+function getNoteBadgeClass(note) {
+  if (note === '미개봉') return 'unopened';
+  if (note === '브릿지') return 'bridge';
+  if (note === '간단룰') return 'easy';
+  return '';
+}
+
+// State
+let currentTab = 'regular';
+let showPlayOnGrid = false;
+let filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '' };
+
+// Fallback image loader (.jpg -> .webp -> fallback)
+function loadImgWithFallback(imgEl, baseName, onFail) {
+  if (!baseName) { onFail(); return; }
+  const clean = baseName.trim();
+  if (/\.(jpg|jpeg|png|webp)$/i.test(clean)) {
+    imgEl.src = 'images/' + clean;
+    imgEl.onerror = onFail;
+    return;
+  }
+  const exts = ['.jpg', '.webp', '.png'];
+  let idx = 0;
+  function tryNext() {
+    if (idx >= exts.length) { onFail(); return; }
+    imgEl.src = 'images/' + clean + exts[idx++];
+  }
+  imgEl.onerror = tryNext;
+  tryNext();
+}
+
+function getPlayBaseList(game) {
+  if (!game.play) return [];
+  return game.play.split(',').map(s => s.trim()).filter(Boolean);
+}
+
+function filterGames() {
+  return GAMES.filter(g => {
+    if (currentTab === 'regular' && g.isOneShot) return false;
+    if (currentTab === 'oneshot' && !g.isOneShot) return false;
+
+    if (filters.players !== 'all') {
+      if (filters.players === '2' && !(g.minP <= 2 && g.maxP >= 2)) return false;
+      if (filters.players === '3-4' && !(g.minP <= 4 && g.maxP >= 3)) return false;
+      if (filters.players === '5-6' && !(g.minP <= 6 && g.maxP >= 5)) return false;
+      if (filters.players === '7+' && !(g.maxP >= 7)) return false;
+    }
+    if (filters.time !== 'all') {
+      if (filters.time === 'short' && g.minT > 20) return false;
+      if (filters.time === 'mid' && !(g.maxT >= 30 && g.minT <= 45)) return false;
+      if (filters.time === 'long' && g.maxT < 60) return false;
+    }
+    if (filters.diff !== 'all') {
+      if (filters.diff === '1' && g.diff !== 1) return false;
+      if (filters.diff === '2' && g.diff !== 2) return false;
+      if (filters.diff === '3' && g.diff !== 3) return false;
+      if (filters.diff === '4+' && g.diff < 4) return false;
+    }
+    if (filters.personality !== 'all') {
+      if (!g.personality.includes(filters.personality)) return false;
+    }
+    if (filters.search) {
+      const q = filters.search.toLowerCase();
+      const hay = (g.title + ' ' + g.theme + ' ' + g.mechanisms.join(' ') + ' ' + g.personality.join(' ')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderCounts() {
+  document.getElementById('countRegular').textContent = GAMES.filter(g => !g.isOneShot).length;
+  document.getElementById('countOneshot').textContent = GAMES.filter(g => g.isOneShot).length;
+}
+
+function renderGrid() {
+  const list = filterGames();
+  document.getElementById('resultCount').textContent = `총 ${list.length}개 게임`;
+  const grid = document.getElementById('gameGrid');
+  grid.innerHTML = '';
+
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">조건에 맞는 게임이 없어요. 필터를 조금 완화해 보세요!</div>';
+    return;
+  }
+
+  list.forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    card.onclick = () => openModal(g);
+
+    const thumb = document.createElement('div');
+    thumb.className = 'card-thumb';
+
+    const catMeta = getCatMeta(g.category);
+    const playList = getPlayBaseList(g);
+    const targetImgName = (showPlayOnGrid && playList.length > 0) ? playList[0] : g.cover;
+
+    function mountFallback() {
+      thumb.innerHTML = `<div class="fallback-cover ${catMeta.cls}"><div class="fallback-icon">${catMeta.icon}</div><div class="fallback-title">${g.title}</div></div>`;
+      appendBadges();
+    }
+
+    function appendBadges() {
+      if (g.note) {
+        const b = document.createElement('span');
+        b.className = 'badge-note ' + getNoteBadgeClass(g.note);
+        b.textContent = g.note;
+        thumb.appendChild(b);
+      }
+      const d = document.createElement('span');
+      d.className = 'badge-diff';
+      d.textContent = '★'.repeat(g.diff);
+      thumb.appendChild(d);
+    }
+
+    if (targetImgName) {
+      const img = document.createElement('img');
+      img.alt = g.title;
+      loadImgWithFallback(img, targetImgName, () => {
+        if (showPlayOnGrid && g.cover) {
+          const img2 = document.createElement('img');
+          img2.alt = g.title;
+          loadImgWithFallback(img2, g.cover, mountFallback);
+          thumb.innerHTML = '';
+          thumb.appendChild(img2);
+          appendBadges();
+        } else {
+          mountFallback();
+        }
+      });
+      thumb.appendChild(img);
+      appendBadges();
+    } else {
+      mountFallback();
+    }
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    body.innerHTML = `
+      <div class="card-title">${g.title}</div>
+      <div class="card-theme">${g.theme || ''}</div>
+      <div class="card-tags">
+        ${g.personality.map(p => `<span class="tag-mini">${p}</span>`).join('')}
+      </div>
+      <div class="card-meta">
+        <span>👥 ${g.players}</span>
+        <span>⏱️ ${g.time}</span>
+      </div>
+    `;
+
+    card.appendChild(thumb);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+// Modal
+let modalSlides = [];
+let modalSlideIdx = 0;
+
+function renderModalImage(game, mode) {
+  const wrap = document.getElementById('modalImgWrap');
+  wrap.innerHTML = '';
+  const catMeta = getCatMeta(game.category);
+
+  function showFallback() {
+    wrap.innerHTML = `<div class="fallback-cover ${catMeta.cls}"><div class="fallback-icon" style="font-size:3rem;">${catMeta.icon}</div><div class="fallback-title" style="font-size:1.15rem;">${game.title}</div></div>`;
+  }
+
+  if (mode === 'cover') {
+    if (!game.cover) { showFallback(); return; }
+    const img = document.createElement('img');
+    img.alt = game.title;
+    loadImgWithFallback(img, game.cover, showFallback);
+    wrap.appendChild(img);
+  } else {
+    if (modalSlides.length === 0) { showFallback(); return; }
+    const img = document.createElement('img');
+    img.alt = game.title + ' 플레이 사진';
+    loadImgWithFallback(img, modalSlides[modalSlideIdx], showFallback);
+    wrap.appendChild(img);
+
+    if (modalSlides.length > 1) {
+      const prev = document.createElement('button');
+      prev.className = 'slide-nav slide-prev';
+      prev.textContent = '‹';
+      prev.onclick = (e) => { e.stopPropagation(); modalSlideIdx = (modalSlideIdx - 1 + modalSlides.length) % modalSlides.length; renderModalImage(game, 'play'); };
+
+      const next = document.createElement('button');
+      next.className = 'slide-nav slide-next';
+      next.textContent = '›';
+      next.onclick = (e) => { e.stopPropagation(); modalSlideIdx = (modalSlideIdx + 1) % modalSlides.length; renderModalImage(game, 'play'); };
+
+      const dots = document.createElement('div');
+      dots.className = 'slide-dots';
+      modalSlides.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'slide-dot' + (i === modalSlideIdx ? ' active' : '');
+        dot.onclick = (e) => { e.stopPropagation(); modalSlideIdx = i; renderModalImage(game, 'play'); };
+        dots.appendChild(dot);
+      });
+      wrap.appendChild(prev);
+      wrap.appendChild(next);
+      wrap.appendChild(dots);
+    }
+  }
+}
+
+function openModal(game) {
+  modalSlides = getPlayBaseList(game);
+  modalSlideIdx = 0;
+
+  const tabsWrap = document.getElementById('imgSwitchTabs');
+  tabsWrap.innerHTML = '';
+  const btnCover = document.createElement('button');
+  btnCover.className = 'img-tab-btn active';
+  btnCover.textContent = '표지 사진';
+  btnCover.onclick = () => {
+    btnCover.classList.add('active');
+    if (btnPlay) btnPlay.classList.remove('active');
+    renderModalImage(game, 'cover');
+  };
+  tabsWrap.appendChild(btnCover);
+
+  let btnPlay = null;
+  if (modalSlides.length > 0) {
+    btnPlay = document.createElement('button');
+    btnPlay.className = 'img-tab-btn';
+    btnPlay.textContent = `플레이 사진 (${modalSlides.length})`;
+    btnPlay.onclick = () => {
+      btnPlay.classList.add('active');
+      btnCover.classList.remove('active');
+      renderModalImage(game, 'play');
+    };
+    tabsWrap.appendChild(btnPlay);
+  }
+
+  renderModalImage(game, 'cover');
+
+  document.getElementById('modalTitle').textContent = game.title;
+  const noteEl = document.getElementById('modalNote');
+  if (game.note) {
+    noteEl.innerHTML = `<span class="badge-note ${getNoteBadgeClass(game.note)}" style="position:static;">${game.note}</span>`;
+  } else {
+    noteEl.innerHTML = '';
+  }
+  document.getElementById('modalSub').textContent = `${game.theme ? game.theme + ' · ' : ''}${game.personality.join(', ')}`;
+  document.getElementById('modalPlayers').textContent = game.players;
+  document.getElementById('modalTime').textContent = game.time;
+  document.getElementById('modalDiff').textContent = `${'★'.repeat(game.diff)} ${getDiffLabel(game.diff).split(' ')[0]}`;
+
+  const mechsWrap = document.getElementById('modalMechs');
+  const explainBox = document.getElementById('mechExplain');
+  mechsWrap.innerHTML = '';
+  explainBox.classList.remove('show');
+  explainBox.textContent = '';
+
+  game.mechanisms.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'mech-btn';
+    btn.textContent = m;
+    btn.onclick = () => {
+      mechsWrap.querySelectorAll('.mech-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const desc = MECH_DESC[m] || '게임을 진행하는 고유한 핵심 규칙입니다.';
+      explainBox.innerHTML = `<strong>${m}:</strong> ${desc}`;
+      explainBox.classList.add('show');
+    };
+    mechsWrap.appendChild(btn);
+  });
+
+  const compsWrap = document.getElementById('modalComps');
+  compsWrap.innerHTML = game.components.map(c => `<span class="comp-chip">${getCompIcon(c)} ${c}</span>`).join('');
+
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+document.getElementById('modalClose').onclick = () => document.getElementById('modalBackdrop').classList.remove('open');
+document.getElementById('modalBackdrop').onclick = (e) => {
+  if (e.target.id === 'modalBackdrop') document.getElementById('modalBackdrop').classList.remove('open');
+};
+
+// Events
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    document.getElementById('oneshotBanner').classList.toggle('show', currentTab === 'oneshot');
+    renderGrid();
+  };
+});
+
+document.querySelectorAll('.filter-group').forEach(group => {
+  const key = group.dataset.filter;
+  group.querySelectorAll('.chip').forEach(chip => {
+    chip.onclick = () => {
+      group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      filters[key] = chip.dataset.val;
+      renderGrid();
+    };
+  });
+});
+
+document.getElementById('searchInput').oninput = (e) => {
+  filters.search = e.target.value.trim();
+  renderGrid();
+};
+
+document.getElementById('resetBtn').onclick = () => {
+  filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '' };
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.filter-group').forEach(group => {
+    group.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+  });
+  renderGrid();
+};
+
+document.getElementById('toggleViewBtn').onclick = (e) => {
+  showPlayOnGrid = !showPlayOnGrid;
+  e.target.classList.toggle('active', showPlayOnGrid);
+  e.target.textContent = showPlayOnGrid ? '📸 플레이 사진 보기' : '🖼️ 표지 보기';
+  renderGrid();
+};
+
+document.getElementById('randomPickBtn').onclick = () => {
+  const list = filterGames();
+  if (list.length === 0) {
+    alert('현재 조건에 맞는 게임이 없습니다. 필터를 초기화해 보세요!');
+    return;
+  }
+  const picked = list[Math.floor(Math.random() * list.length)];
+  openModal(picked);
+};
+
+renderCounts();
+renderGrid();
+</script>
+</body>
+</html>
