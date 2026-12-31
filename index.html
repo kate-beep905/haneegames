@@ -900,9 +900,98 @@
     .btn-ref-sheet:hover {
       background: #F4E6C3;
     }
+
+    /* 입장 암호 잠금 화면 */
+    .lock-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-backdrop.hidden {
+      display: none;
+    }
+    .lock-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px 28px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(43, 37, 35, 0.08);
+    }
+    .lock-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+    .lock-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.25em;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .lock-input:focus {
+      border-color: var(--burgundy);
+    }
+    .lock-btn {
+      width: 100%;
+      background: var(--burgundy);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .lock-btn:hover {
+      background: var(--burgundy-dark);
+    }
+    .lock-error {
+      color: var(--burgundy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
+<!-- 입장 암호 잠금 화면 -->
+<div id="lockScreen" class="lock-backdrop">
+  <div class="lock-card">
+    <div class="lock-title">🎲 하니게임방</div>
+    <p class="lock-desc">입장 암호를 입력해 주세요</p>
+    <form id="lockForm">
+      <input type="password" id="lockInput" class="lock-input" inputmode="numeric" placeholder="•••" autocomplete="off" autofocus />
+      <button type="submit" class="lock-btn">입장하기</button>
+    </form>
+    <div id="lockError" class="lock-error"></div>
+  </div>
+</div>
+
 
 <header>
   <div class="header-inner">
@@ -1071,6 +1160,35 @@
 </div>
 
 <script>
+// 입장 암호 잠금 설정
+const ACCESS_CODE = '101';
+const UNLOCK_KEY = 'hanigameroom_unlocked_v1';
+
+(function initLock() {
+  const lockScreen = document.getElementById('lockScreen');
+  const lockForm = document.getElementById('lockForm');
+  const lockInput = document.getElementById('lockInput');
+  const lockError = document.getElementById('lockError');
+
+  if (localStorage.getItem(UNLOCK_KEY) === 'true') {
+    lockScreen.classList.add('hidden');
+    return;
+  }
+
+  lockForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (lockInput.value.trim() === ACCESS_CODE) {
+      localStorage.setItem(UNLOCK_KEY, 'true');
+      lockScreen.classList.add('hidden');
+      lockError.textContent = '';
+    } else {
+      lockError.textContent = '암호가 맞지 않습니다. 다시 입력해 주세요!';
+      lockInput.value = '';
+      lockInput.focus();
+    }
+  });
+})();
+
 const GAMES = [
   {
     "id": 1,
@@ -1972,7 +2090,7 @@ const GAMES = [
     "components": [
       "카드"
     ],
-    "cover": "citadels",
+    "cover": "citadel",
     "play": "",
     "isOneShot": false
   },
