@@ -951,6 +951,12 @@
       margin-bottom: 10px;
       transition: border-color 0.15s;
     }
+    .lock-input::placeholder {
+      letter-spacing: normal;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
     .lock-input:focus {
       border-color: var(--burgundy);
     }
@@ -977,6 +983,7 @@
       min-height: 18px;
     }
   </style>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=3214"></script>
 </head>
 <body>
 <!-- 입장 암호 잠금 화면 -->
@@ -985,7 +992,7 @@
     <div class="lock-title">🎲 하니게임방</div>
     <p class="lock-desc">입장 암호를 입력해 주세요</p>
     <form id="lockForm">
-      <input type="password" id="lockInput" class="lock-input" inputmode="numeric" placeholder="•••" autocomplete="off" autofocus />
+      <input type="password" id="lockInput" class="lock-input" inputmode="numeric" placeholder="암호 입력" autocomplete="off" autofocus />
       <button type="submit" class="lock-btn">입장하기</button>
     </form>
     <div id="lockError" class="lock-error"></div>
@@ -1072,7 +1079,7 @@
     <span id="resultCount">총 0개 게임</span>
     <div class="result-meta-right">
       <select id="sortSelect" class="sort-select" aria-label="정렬 순서">
-        <option value="default">기본순 (분류별)</option>
+        <option value="default">기본순</option>
         <option value="name">이름순 (가나다)</option>
         <option value="diff-asc">난이도 낮은순 (★→★★★★★)</option>
         <option value="diff-desc">난이도 높은순 (★★★★★→★)</option>
@@ -2828,12 +2835,12 @@ let filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', se
 function loadImgWithFallback(imgEl, baseName, onFail) {
   if (!baseName) { onFail(); return; }
   const clean = baseName.trim();
-  if (/\.(jpg|jpeg|png|webp)$/i.test(clean)) {
+  if (/\.(jpg|png|webp)$/i.test(clean)) {
     imgEl.src = 'images/' + clean;
     imgEl.onerror = onFail;
     return;
   }
-  const exts = ['.jpg', '.jpeg', '.webp', '.png'];
+  const exts = ['.jpg', '.webp', '.png'];
   let idx = 0;
   function tryNext() {
     if (idx >= exts.length) { onFail(); return; }
@@ -2843,37 +2850,77 @@ function loadImgWithFallback(imgEl, baseName, onFail) {
   tryNext();
 }
 
-function probeImg(baseName) {
+const playCache = {};
+
+function probeImg(baseName, onFound) {
+  if (!baseName) return Promise.resolve(null);
+  const clean = baseName.trim();
+  const candidates = /\.(jpg|png|webp)$/i.test(clean)
+    ? ['images/' + clean]
+    : ['images/' + clean + '.jpg', 'images/' + clean + '.webp', 'images/' + clean + '.png'];
   return new Promise((resolve) => {
-    if (!baseName) return resolve(null);
-    const clean = baseName.trim();
-    const candidates = /\.(jpg|jpeg|png|webp)$/i.test(clean)
-      ? ['images/' + clean]
-      : ['images/' + clean + '.jpg', 'images/' + clean + '.jpeg', 'images/' + clean + '.webp', 'images/' + clean + '.png'];
-    let i = 0;
-    function tryNext() {
-      if (i >= candidates.length) return resolve(null);
-      const url = candidates[i++];
+    let done = false;
+    let remaining = candidates.length;
+    candidates.forEach(url => {
       const img = new Image();
-      img.onload = () => resolve(url);
-      img.onerror = tryNext;
+      img.onload = () => {
+        if (!done) {
+          done = true;
+          if (onFound) onFound(url);
+          resolve(url);
+        }
+      };
+      img.onerror = () => {
+        remaining--;
+        if (remaining === 0 && !done) {
+          done = true;
+          resolve(null);
+        }
+      };
       img.src = url;
-    }
-    tryNext();
+    });
   });
 }
 
-async function discoverPlayImages(game) {
+function discoverPlayImages(game, onProgress) {
+  const cacheKey = game.cover || game.title;
+  if (playCache[cacheKey]) {
+    if (onProgress && playCache[cacheKey].length > 0) {
+      onProgress(playCache[cacheKey]);
+    }
+    return Promise.resolve(playCache[cacheKey]);
+  }
+
   const candidates = [];
   if (game.play) {
     game.play.split(',').map(s => s.trim()).filter(Boolean).forEach(n => candidates.push(n));
   } else if (game.cover) {
-    const base = game.cover.trim().replace(/\.(jpg|jpeg|png|webp)$/i, '');
+    const base = game.cover.trim().replace(/\.(jpg|png|webp)$/i, '');
     candidates.push(base + '_play', base + '_play1', base + '_play2', base + '_play3', base + '_play4');
   }
-  if (candidates.length === 0) return [];
-  const results = await Promise.all(candidates.map(c => probeImg(c)));
-  return results.filter(Boolean);
+  if (candidates.length === 0) {
+    playCache[cacheKey] = [];
+    return Promise.resolve([]);
+  }
+
+  const foundMap = new Map();
+  const promises = candidates.map((c, idx) =>
+    probeImg(c, (url) => {
+      foundMap.set(idx, url);
+      const sorted = Array.from(foundMap.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(entry => entry[1]);
+      if (onProgress) onProgress(sorted);
+    })
+  );
+
+  return Promise.all(promises).then(() => {
+    const finalUrls = Array.from(foundMap.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(entry => entry[1]);
+    playCache[cacheKey] = finalUrls;
+    return finalUrls;
+  });
 }
 
 function getPlayBaseList(game) {
@@ -2881,7 +2928,7 @@ function getPlayBaseList(game) {
     return game.play.split(',').map(s => s.trim()).filter(Boolean);
   }
   if (game.cover) {
-    const base = game.cover.trim().replace(/\.(jpg|jpeg|png|webp)$/i, '');
+    const base = game.cover.trim().replace(/\.(jpg|png|webp)$/i, '');
     return [base + '_play', base + '_play1'];
   }
   return [];
@@ -2926,9 +2973,73 @@ function renderCounts() {
   document.getElementById('countOneshot').textContent = GAMES.filter(g => g.isOneShot).length;
 }
 
+const TOP_STEADY_TITLES = new Set([
+  '라스베가스(확장 포함)',
+  '위대한 달무티',
+  '텔레스트레이션(파티)',
+  '레지스탕스',
+  '스플렌더',
+  '티켓 투 라이드 10주년판'
+]);
+
+const BEGINNER_PROMOTED_TITLES = new Set([
+  '캣레이디',
+  '쓰레기통'
+]);
+
+const HOST_PICK_TITLES = new Set([
+  '킹도미노',
+  '해저탐험',
+  '알라카르테',
+  '커피러쉬 (케이크타임 확장 포함)',
+  '버니킹덤',
+  '어콰이어(2016)'
+]);
+
+function getRegularSortRank(g) {
+  if (g.title === '텍사스 홀덤') return 0;
+  if (TOP_STEADY_TITLES.has(g.title) || (g.note && g.note.includes('스테디'))) return 1;
+  if (BEGINNER_PROMOTED_TITLES.has(g.title)) return 2;
+  if (HOST_PICK_TITLES.has(g.title)) return 3;
+  if (g.category && g.category.startsWith('4.')) return 5;
+  if ((g.note && (g.note.includes('브릿지') || g.note.includes('왁자지껄'))) || (g.personality && g.personality.includes('파티'))) return 2;
+  return 4;
+}
+
+function updateSortOptionsForTab() {
+  const sortEl = document.getElementById('sortSelect');
+  const defaultOpt = sortEl.querySelector('option[value="default"]');
+  if (currentTab === 'oneshot') {
+    if (defaultOpt) defaultOpt.style.display = 'none';
+    if (filters.sort === 'default') {
+      filters.sort = 'name';
+      sortEl.value = 'name';
+    }
+  } else {
+    if (defaultOpt) defaultOpt.style.display = '';
+    if (filters.sort === 'name' && sortEl.dataset.prevTab === 'oneshot') {
+      filters.sort = 'default';
+      sortEl.value = 'default';
+    }
+  }
+  sortEl.dataset.prevTab = currentTab;
+}
+
 function renderGrid() {
   const list = filterGames();
-  if (filters.sort === 'name') {
+  if (filters.sort === 'default') {
+    if (currentTab === 'oneshot') {
+      list.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+    } else {
+      list.sort((a, b) => {
+        const ra = getRegularSortRank(a);
+        const rb = getRegularSortRank(b);
+        if (ra !== rb) return ra - rb;
+        if (a.diff !== b.diff) return a.diff - b.diff;
+        return a.title.localeCompare(b.title, 'ko');
+      });
+    }
+  } else if (filters.sort === 'name') {
     list.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
   } else if (filters.sort === 'diff-asc') {
     list.sort((a, b) => a.diff - b.diff || a.title.localeCompare(b.title, 'ko'));
@@ -3087,12 +3198,12 @@ function openModal(game) {
   };
   tabsWrap.appendChild(btnCover);
 
-  // Dynamically discover existing _play, _play1, _play2, _play3, _play4 files
-  discoverPlayImages(game).then(foundUrls => {
+  // Dynamically discover existing _play, _play1, _play2, _play3, _play4 files (parallel + incremental + cached)
+  discoverPlayImages(game, (foundUrls) => {
     if (document.getElementById('modalTitle').textContent !== game.title) return;
     if (foundUrls.length > 0) {
       modalSlides = foundUrls;
-      modalSlideIdx = 0;
+      if (modalSlideIdx >= modalSlides.length) modalSlideIdx = 0;
       if (!btnPlay) {
         btnPlay = document.createElement('button');
         btnPlay.className = 'img-tab-btn';
@@ -3173,6 +3284,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.add('active');
     currentTab = btn.dataset.tab;
     document.getElementById('oneshotBanner').classList.toggle('show', currentTab === 'oneshot');
+    updateSortOptionsForTab();
     renderGrid();
   };
 });
@@ -3200,9 +3312,10 @@ document.getElementById('sortSelect').onchange = (e) => {
 };
 
 document.getElementById('resetBtn').onclick = () => {
-  filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '', sort: 'default' };
+  const defaultSort = currentTab === 'oneshot' ? 'name' : 'default';
+  filters = { players: 'all', time: 'all', diff: 'all', personality: 'all', search: '', sort: defaultSort };
   document.getElementById('searchInput').value = '';
-  document.getElementById('sortSelect').value = 'default';
+  document.getElementById('sortSelect').value = defaultSort;
   document.querySelectorAll('.filter-group').forEach(group => {
     group.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('active', i === 0));
   });
